@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+      <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        h1{
+            text-align: center;
+            font-size: 30px;
+            margin: 6px;
+             color: rgb(21, 174, 245);
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            
+        }
+        button {
+       height:40x;
+      padding: 5px;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background-color 0.3s ease;
+    }
+    button:hover{
+        background-color: #31b7b7;
+    }
+    .banking{
+        width: 50px;
+        height: 40px;
+        margin-top: 30px;
+        margin-left: 40%;
+    }
+    .heading{
+        text-align: center;
+    }
+    .head{
+        color: white;
+        text-align: center;
+    }
+   
+    </style>
+
+    </head>
+<body class="bg-[url('https://tse3.mm.bing.net/th/id/OIP.gt8rCtbm5ID-d7A_-c5xkQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3')] bg-no-repeat bg-cover">
+  <nav class="bg-white border-gray-200 dark:bg-blue-400">
+  <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+    <a href="https://flowbite.com/" class="flex items-center space-x-3 rtl:space-x-reverse">
+        <span class="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">Bank App</span>
+    </a>
+    <a href="index.html"><button type="button" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Logout</button>
+</a>
+  </div>
+</nav>
+<div class="flex justify-center g-6 mt-25">
+    
+<form class="max-w-lg mx-auto  w-200 rounded shadow-lg bg-white">
+  
+<h1 class="heading">Deposit</h1>
+  <div class="mb-3 mt-3 px-5">
+   
+    <input type="text" id="amount1" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark: dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-900 dark:focus:ring-blue-500 dark:focus:border-gray-500" placeholder="Enter the amount" required />
+  </div>
+  <div class="mb-3 p-5">
+    
+    <input type="password" id="password1" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark: dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-900 dark:focus:ring-blue-500 dark:focus:border-gray-500" placeholder="Enter The Password" required />
+      <ol id="t1"></ol>
+</div>
+  <div class="px-5 py-2">
+      <button type="button" onclick="Deposit()" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue -600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Deposit</wbr></button>
+
+ </div>
+ <h5 class="text-gray-700 px-5 mb-2">Balance: <span id="dbal"></span></h5>
+</form>
+
+
+<form class="max-w-lg mx-auto  w-200 rounded shadow-lg bg-white">
+ <h1 class="heading">Deposit</h1>
+  <div class="mb-3 mt-3 px-5">
+   <input type="text" id="useramount" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark: dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-900 dark:focus:ring-blue-500 dark:focus:border-gray-500" placeholder="Enter the amount" required />
+  </div>
+  <div class="mb-3 p-5">
+    <input type="password" id="userpassword" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark: dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-900 dark:focus:ring-blue-500 dark:focus:border-gray-500" placeholder="Enter the password" required />
+    <ol id="t2"></ol>
+  </div>
+ <div class="px-5 py-2">
+      <button type="button" onclick="withdraw()" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Withdraw</wbr></button>
+
+ </div>
+ <h5 class="text-gray-700 px-5 mb-2">Balance: <span id="wbal"></span></h5>
+</form>
+
+</div>
+<div class="max-w-3xl mx-auto mt-8 p-4 rounded shadow bg-white overflow-x-auto">
+  <h1 class="heading">Transaction History</h1>
+  <div id="history"></div>
+</div>
+
+<script>
+function Deposit() {
+    const amount = parseFloat(document.getElementById("amount1").value);
+    const password = document.getElementById("password1").value;
+    const depositData = JSON.parse(localStorage.getItem('userDetails'));
+    document.getElementById("t1").innerHTML = "";
+
+    // Validate input
+    if (isNaN(amount) || amount <= 0) {
+        showMessage("t1", "Please enter a valid deposit amount.");
+        return;
+    }
+
+    if (!depositData || !depositData.password) {
+        showMessage("t1", "User data not found.");
+        return;
+    }
+
+    if (password === depositData.password) {
+        let currentBal = parseFloat(depositData.balance) || 0;
+        let newBal = currentBal + amount;
+        depositData.balance = newBal;
+
+        const newTxn = `${new Date().toLocaleString()} - Deposit - ${amount.toFixed(2)}\n`;
+        depositData.history = (depositData.history || "") + newTxn;
+
+        localStorage.setItem("userDetails", JSON.stringify(depositData));
+        document.getElementById("dbal").textContent = `$${newBal.toFixed(2)}`;
+        document.getElementById("wbal").textContent = `$${newBal.toFixed(2)}`;
+        showHistory(); // ✅ Refresh the transaction table
+
+    } else {
+        showMessage("t1", "Incorrect password!");
+    }
+}
+
+function withdraw() {
+    const amount = parseFloat(document.getElementById("useramount").value);
+    const password = document.getElementById("userpassword").value;
+    const depositData = JSON.parse(localStorage.getItem('userDetails'));
+    document.getElementById("t2").innerHTML = "";
+
+    // Validate input
+    if (isNaN(amount) || amount <= 0) {
+        showMessage("t2", "Please enter a valid withdrawal amount.");
+        return;
+    }
+
+    if (!depositData || !depositData.password) {
+        showMessage("t2", "User data not found.");
+        return;
+    }
+
+    if (password === depositData.password) {
+        let currentBal = parseFloat(depositData.balance) || 0;
+
+        if (currentBal >= amount) {
+            let newBal = currentBal - amount;
+            depositData.balance = newBal;
+
+            const newTxn = `${new Date().toLocaleString()} - Withdraw - ${amount.toFixed(2)}\n`;
+            depositData.history = (depositData.history || "") + newTxn;
+
+            localStorage.setItem("userDetails", JSON.stringify(depositData));
+            document.getElementById("dbal").textContent = `$${newBal.toFixed(2)}`;
+            document.getElementById("wbal").textContent = `$${newBal.toFixed(2)}`;
+            showHistory();
+        } else {
+            showMessage("t2", "Insufficient balance!");
+        }
+    } else {
+        showMessage("t2", "Incorrect password!");
+    }
+}
+
+function showHistory() {
+    const userData = JSON.parse(localStorage.getItem("userDetails"));
+    const historyList = document.getElementById("history");
+    historyList.innerHTML = "";
+
+    if (userData && userData.history && userData.history.trim() !== "") {
+        const table = document.createElement("table");
+        table.className = "w-full text-sm text-left text-gray-700 border-collapse";
+
+        const thead = document.createElement("thead");
+        thead.innerHTML = `
+            <tr class="bg-gray-200 text-gray-800">
+                <th class="px-4 py-2 border">Date & Time</th>
+                <th class="px-4 py-2 border">Type</th>
+                <th class="px-4 py-2 border">Amount</th>
+            </tr>
+        `;
+        table.appendChild(thead);
+
+        const tbody = document.createElement("tbody");
+        const entries = userData.history.trim().split('\n');
+
+        entries.forEach(entry => {
+            const [datetime, type, amount] = entry.split(" - ");
+            if (datetime && type && amount) {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td class="px-4 py-2 border">${datetime}</td>
+                    <td class="px-4 py-2 border">${type}</td>
+                    <td class="px-4 py-2 border">$${parseFloat(amount).toFixed(2)}</td>
+                `;
+                tbody.appendChild(row);
+            }
+        });
+
+        table.appendChild(tbody);
+        historyList.appendChild(table);
+    } else {
+        historyList.textContent = "No transactions yet.";
+    }
+}
+
+// Utility function to display messages
+function showMessage(containerId, message) {
+    const li = document.createElement('li');
+    li.textContent = message;
+    document.getElementById(containerId).appendChild(li);
+}
+
+// Run history on page load
+window.addEventListener("load", showHistory);
+</script>
+</body>
+</html>

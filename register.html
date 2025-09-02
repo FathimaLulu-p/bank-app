@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>register</title>
+     <!--tailwind-->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+       body{
+        background-color:rgb(34, 103, 188);
+        
+       }
+        h1{
+            text-align: center;
+            font-size: 30px;
+            margin: 6px;
+            color:rgb(27, 123, 233);
+        }
+        button {
+       height:40x;
+      padding: 5px;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 20px;
+      margin-left: 20px;
+      transition: background-color 0.3s ease;
+    }
+    button:hover{
+        background-color: #31b7b7;
+    }
+    .bank{
+        width: 50px;
+        height: 40px;
+        margin-top: 30px;
+        margin-left: 45%;
+    }
+    .head{
+        text-align: center;
+    }
+
+    </style>
+</head>
+<body class="container">
+
+<form class="max-w-lg mx-auto bg-white" style="width: 450px; height: 500px; border: none; border-radius: 10px; align-items:center; box-shadow: 20px 20px 30px rgba(30, 31, 33, 0.5); padding: 10px; margin-top: 100px; margin-left: 40%;">
+      <img src="https://pngimg.com/uploads/bank/bank_PNG5.png" class="bank" alt="Bank Logo" />
+     <h1><b>My Bank</b></h1>    
+     <h2 class="head">Create your account to get started</h2>
+      <div class="relative mb-5 mt-5 group px-5">
+         <input type="name" name="floating_name" id="floating_name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-[380px] p-2.5 dark:bg-white dark:border-gray-600 dark:placeholder-gray-400 dark:text-black dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="User Name " required />
+      
+  </div>
+    <div class="relative mb-5 m-5  group ">
+       <input type="account" name="floating_account" id="floating_account" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-[380px] p-2.5 dark:bg-white dark:border-gray-600 dark:placeholder-gray-400 dark:text-black dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Account Number " required />
+  </div>
+    <div class="relative mb-5 m group px-5">
+        <input type="password" name="floating_password" id="floating_password" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-[380px] p-2.5 dark:bg-white dark:border-gray-600 dark:placeholder-gray-400 dark:text-black dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Password " required />
+  </div>
+  <div class="mb-5 mt-5">
+ <button type="button" onclick="rgt()"  class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm  sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800" style="width: 380px;">Register</button>
+  </div>
+   <p class="text-sm text-center text-black mt-4">
+      Already have an account?
+      <a href="login.html" class="text-blue-600 hover:underline">Sign in</a>
+    </p>
+</form>
+
+<script>
+    function rgt(){
+        const userDetails = {
+            Name:floating_name.value,
+            Account:floating_account.value,
+            password:floating_password.value,
+           
+        }
+        console.log(userDetails);
+          
+        //to store userDetails into the localStorage
+        localStorage.setItem("userDetails",JSON.stringify(userDetails))
+
+        if(userDetails.Name=="" || userDetails.Account=="" ||  userDetails.password==""){
+            alert("fill the form")
+        }
+        else{
+            alert("register Successfull")
+            window.location.href='login.html'
+        }
+        
+    }
+
+</script>
+    
+</body>
+</html>
